@@ -16,3 +16,7 @@
 - 👤 [Explore the creator's projects](https://go.ondev.store/krishnashaw9734-hue).
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 <!-- omgithub:readme:end -->
+
+## Character model credit
+
+The animated rogue warrior used for the 3D combatants is **“Animated Stylized Character - Rogue Warrior”** by [Karthik Naidu](https://sketchfab.com/Karthiknaidu97), used under **CC Attribution**. The original model page is [on Sketchfab](https://sketchfab.com/3d-models/none-e49c999cc7ce4668a7fdeff328ad0b93). Attribution metadata is preserved alongside the model in `public/models/rogue-warrior.glb.attribution.json`.

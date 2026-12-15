@@ -13,6 +13,7 @@
 <body>
   <main id="game-shell">
     <canvas id="arena" aria-label="Rift Clash fighting arena"></canvas>
+    <canvas id="fighter-models" aria-hidden="true"></canvas>
     <div class="scanlines" aria-hidden="true"></div>
     <header class="topbar">
       <a class="brand" href="#" aria-label="Rift Clash home"><span class="brand-mark">R</span><span>RIFT<span class="brand-slash">//</span>CLASH</span></a>
@@ -67,5 +68,9 @@
     <div class="toast" id="toast" aria-live="polite"></div>
   </main>
   <script src="game.js"></script>
+  <script type="importmap">
+    {"imports":{"three":"/public/vendor/three/three.module.js","three/addons/loaders/GLTFLoader.js":"/public/vendor/three/GLTFLoader.js","three/addons/utils/SkeletonUtils.js":"/public/vendor/three/SkeletonUtils.js"}}
+  </script>
+  <script type="module" src="fighter-models.js"></script>
 </body>
 </html>
