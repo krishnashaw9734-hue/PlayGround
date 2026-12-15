@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b16" />
+  <title>RIFT//CLASH — Anime Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="arena" aria-label="Rift Clash fighting arena"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Rift Clash home"><span class="brand-mark">R</span><span>RIFT<span class="brand-slash">//</span>CLASH</span></a>
+      <div class="top-status"><span class="live-dot"></span> ONLINE ARENA <span class="status-divider">/</span> <span id="match-status">TRAINING MODE</span></div>
+      <button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+
+    <section class="screen welcome-screen" id="welcome-screen">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span>01</span> THE ARENA IS YOURS</p>
+        <h1>BREAK<br><span>THE</span> LIMIT.</h1>
+        <p class="intro">Legends collide. Worlds crack. Only one fighter walks out of the rift.</p>
+        <button class="primary-btn" id="start-btn"><span>ENTER THE ARENA</span><b>↗</b></button>
+        <div class="microcopy">10 FIGHTERS <i>·</i> 3 SPECIALS <i>·</i> 1 ULTIMATE</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+        <div class="hero-burst"></div><div class="hero-fighter">
+          <div class="hero-aura"></div><div class="hero-hair"></div><div class="hero-head"></div><div class="hero-neck"></div><div class="hero-torso"></div><div class="hero-arm arm-left"></div><div class="hero-arm arm-right"></div><div class="hero-leg leg-left"></div><div class="hero-leg leg-right"></div>
+        </div>
+        <div class="hero-label"><span>NO. 01 / THE ASCENDANT</span><strong>POWER<br>UNLEASHED</strong></div>
+        <div class="hero-stamp">突破<br><small>LIMIT BREAK</small></div>
+      </div>
+      <div class="welcome-footer"><span>01 — CHOOSE YOUR FIGHTER</span><span>SCROLL TO IGNITE <b>↓</b></span></div>
+    </section>
+
+    <section class="screen select-screen hidden" id="select-screen">
+      <div class="select-heading"><div><p class="eyebrow"><span>SELECT / 01</span> PICK YOUR LEGEND</p><h2>CHOOSE YOUR <em>FIGHTER.</em></h2></div><div class="select-count"><b id="roster-count">10</b><span>FIGHTERS<br>AVAILABLE</span></div></div>
+      <div class="select-layout">
+        <div class="fighter-grid" id="fighter-grid"></div>
+        <aside class="fighter-detail" id="fighter-detail">
+          <div class="detail-art" id="detail-art"><div class="detail-number" id="detail-number">01</div><div class="portrait-figure"><i class="p-aura"></i><i class="p-hair"></i><i class="p-head"></i><i class="p-body"></i></div><span class="detail-class">BALANCED</span></div>
+          <div class="detail-info"><div class="detail-name-row"><div><span class="detail-kicker">YOUR FIGHTER</span><h3 id="fighter-name">SON GOKU</h3></div><span class="detail-index" id="fighter-index">01 / 10</span></div><p id="fighter-quote">“I am the hope of the universe.”</p><div class="stat-list" id="fighter-stats"></div><div class="move-preview"><span class="detail-kicker">SIGNATURE MOVES</span><div class="move-chips" id="move-chips"></div></div></div>
+        </aside>
+      </div>
+      <div class="select-bottom"><div class="select-hint"><span class="keycap">←</span><span class="keycap">→</span> NAVIGATE <span class="hint-gap"></span><span class="keycap">ENTER</span> SELECT</div><button class="primary-btn" id="fight-btn"><span>LOCK IN FIGHTER</span><b>↗</b></button></div>
+    </section>
+
+    <section class="screen fight-screen hidden" id="fight-screen">
+      <div class="fight-hud">
+        <div class="combatant player-hud"><div class="hud-name"><span class="side-label">P1 / PLAYER</span><strong id="p-name">GOKU</strong></div><div class="health-track"><div class="health-fill" id="p-health"></div></div><div class="meter-track"><div class="meter-fill" id="p-meter"></div></div></div>
+        <div class="round-center"><span>RIFT</span><strong id="timer">99</strong><small>ROUND 01</small></div>
+        <div class="combatant enemy-hud"><div class="hud-name"><span class="side-label">CPU / RIVAL</span><strong id="e-name">NARUTO</strong></div><div class="health-track"><div class="health-fill enemy-health" id="e-health"></div></div><div class="meter-track"><div class="meter-fill enemy-meter" id="e-meter"></div></div></div>
+      </div>
+      <div class="fight-notice" id="fight-notice"><span>ROUND 01</span><strong>FIGHT!</strong></div>
+      <div class="fight-bottom"><div class="move-hint"><span class="detail-kicker">COMBAT MOVES</span><span>J <i>QUICK</i></span><span>K <i>HEAVY</i></span><span>L <i>GUARD</i></span><span>U I O <i>SPECIALS</i></span><span>P <i>ULTIMATE</i></span></div><button class="pause-btn" id="pause-btn">Ⅱ <span>PAUSE</span></button></div>
+      <div class="touch-controls" id="touch-controls"><div class="touch-move"><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="ArrowUp">▲</button></div><div class="touch-actions"><button data-key="j">QUICK</button><button data-key="k">HEAVY</button><button data-key="l">GUARD</button><button data-key="u">S1</button><button data-key="i">S2</button><button data-key="o">S3</button><button data-key="p" class="ult-touch">ULT</button></div></div>
+    </section>
+
+    <section class="screen modal-screen hidden" id="pause-screen"><div class="modal-card"><p class="eyebrow">MATCH PAUSED</p><h2>TAKE A<br><em>BREATHER.</em></h2><button class="primary-btn" id="resume-btn"><span>BACK TO FIGHT</span><b>↗</b></button><button class="text-btn" id="rematch-pause">RESTART MATCH</button><button class="text-btn" id="exit-btn">CHANGE FIGHTER</button></div></section>
+    <section class="screen modal-screen hidden" id="result-screen"><div class="modal-card result-card"><p class="eyebrow" id="result-kicker">MATCH COMPLETE</p><h2 id="result-title">VICTORY.</h2><p id="result-copy">The rift remembers your name.</p><div class="result-score"><span>FINAL RESULT</span><strong id="result-score">W</strong></div><button class="primary-btn" id="rematch-btn"><span>FIGHT AGAIN</span><b>↻</b></button><button class="text-btn" id="select-again-btn">CHOOSE ANOTHER FIGHTER</button></div></section>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
