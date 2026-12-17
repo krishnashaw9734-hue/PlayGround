@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#101a16" />
+<title>Wildshift — The Moonwood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main id="game-shell">
+  <div id="scene" aria-label="3D forest game world"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Wildshift home"><span class="brand-mark">✳</span><span>WILDSHIFT</span></a>
+    <div class="chapter"><span class="chapter-dot"></span> THE MOONWOOD <span class="chapter-divider">/</span> <span id="clock">DUSK · 00:00</span></div>
+    <button class="sound-button" id="sound-toggle" aria-label="Toggle ambient sound"><span class="sound-icon">♪</span><span id="sound-label">SOUND ON</span></button>
+  </header>
+
+  <section class="intro-card" id="intro-card">
+    <div class="eyebrow"><span class="eyebrow-line"></span> AN ANCIENT WILD CALLS</div>
+    <h1>Between <em>two</em><br>worlds.</h1>
+    <p class="intro-copy">The forest is changing. Gather the moonshards, follow the old path, and find what stirs beneath the mountain.</p>
+    <button class="primary-button" id="start-button"><span>ENTER THE MOONWOOD</span><span class="button-arrow">↗</span></button>
+    <div class="intro-foot"><span class="keycap">W A S D</span> MOVE <span class="foot-sep">·</span><span class="keycap">Q</span> SHIFT FORM</div>
+  </section>
+
+  <section class="hud hidden" id="hud">
+    <div class="objective-panel">
+      <div class="objective-label"><span class="objective-star">✦</span> YOUR CALLING</div>
+      <div class="objective-title" id="objective-title">Find the moonshards</div>
+      <div class="shard-row" id="shard-row"><span class="shard-gem">◇</span><span class="shard-gem">◇</span><span class="shard-gem">◇</span><span class="shard-count">0 / 3</span></div>
+      <div class="objective-hint" id="objective-hint">Listen for their song in the forest.</div>
+    </div>
+    <div class="form-panel"><div class="form-label">YOUR NATURE</div><div class="form-name" id="form-name">THE WAYFARER</div><div class="form-meter"><i id="form-meter-fill"></i></div><div class="health-row" id="health-row"><span>✦</span><span>✦</span><span>✦</span><small>VITALITY</small></div><div class="form-instruction"><kbd>Q</kbd> SHIFT FORM</div></div>
+    <div class="alert-pill hidden" id="alert-pill"><span class="alert-pulse"></span> SOMETHING IS HUNTING</div>
+    <div class="interact-hint hidden" id="interact-hint"><kbd>E</kbd> <span id="interact-text">Explore</span></div>
+  </section>
+
+  <div class="crosshair hidden" id="crosshair"><i></i><i></i></div>
+  <div class="toast" id="toast"></div>
+  <div class="damage-flash" id="damage-flash"></div>
+  <div class="transform-flash" id="transform-flash"></div>
+
+  <section class="end-card hidden" id="end-card">
+    <div class="eyebrow"><span class="eyebrow-line"></span> THE MOONWOOD REMEMBERS</div>
+    <h2 id="end-title">The wild is <em>whole.</em></h2>
+    <p id="end-copy">The mountain's old heart beats again. You found your place between two worlds.</p>
+    <button class="primary-button" id="again-button"><span>WANDER AGAIN</span><span class="button-arrow">↗</span></button>
+  </section>
+
+  <div class="mobile-controls hidden" id="mobile-controls">
+    <div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+    <div class="action-pad"><button id="mobile-shift">SHIFT<br><small>FORM</small></button><button id="mobile-interact">INTERACT</button></div>
+  </div>
+
+  <div class="loading" id="loading"><span class="loading-mark">✳</span><span>WAKING THE FOREST</span><i></i></div>
+  <footer class="bottom-note"><span>AN OPEN WORLD TALE</span><span>✦</span><span>FOLLOW THE MOONLIGHT</span></footer>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
